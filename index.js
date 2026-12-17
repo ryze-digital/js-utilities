@@ -7,6 +7,7 @@ import { FontVerification } from "./src/FontVerification.js";
 import { ReduceFunctionCalls } from "./src/ReduceFunctionCalls.js";
 import { Selectors } from "./src/Selectors.js";
 import { Tracker } from "./src/Tracker.js";
+import { TypeAhead } from "./src/TypeAhead.js";
 
 export {
     Base,
@@ -18,4 +19,5 @@ export {
     ReduceFunctionCalls,
     Selectors,
     Tracker,
+    TypeAhead,
 };
