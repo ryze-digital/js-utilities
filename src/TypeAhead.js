@@ -38,9 +38,8 @@ export class TypeAhead {
 
     /**
      * @param {object} [options]
-     * @param {number} [options.timeout] - Millisekunden ohne Tastendruck, nach denen der Präfix verworfen wird.
-     * @param {string|string[]} [options.locale] - Bestimmt, welche Zeichen bei findMatch() als gleich gelten
-     * (z. B. "ä" und "a" im Deutschen, aber nicht im Schwedischen). Standard ist die Sprache des Browsers.
+     * @param {number} [options.timeout]
+     * @param {string|string[]} [options.locale]
      */
     constructor({ timeout = 1000, locale } = {}) {
         this.#timeout = timeout;
@@ -48,8 +47,6 @@ export class TypeAhead {
     }
 
     /**
-     * Gibt an, ob gerade gesucht wird. Solange das der Fall ist, sollte z. B. ein Leerzeichen als Teil des Präfix
-     * übergeben werden, statt eine Option auszuwählen.
      * @returns {boolean}
      */
     get isActive() {
@@ -72,15 +69,11 @@ export class TypeAhead {
     }
 
     /**
-     * Sucht den Eintrag, der mit dem aktuellen Präfix beginnt. Groß-/Kleinschreibung und Akzente werden ignoriert.
-     * Bei einem einzelnen oder wiederholten Zeichen wird ab dem Eintrag nach dem aktiven gesucht, damit wiederholtes
-     * Tippen durch alle passenden Einträge wechselt. Bei längeren Präfixen bleibt der aktive Eintrag aktiv, solange
-     * er noch passt. Am Ende der Liste wird vorne weitergesucht.
      * @template T
      * @param {T[]} items
      * @param {function(T): string} getText
-     * @param {number} [activeIndex] - Index des aktiven Eintrags oder -1, wenn keiner aktiv ist.
-     * @returns {number} Index des gefundenen Eintrags oder -1.
+     * @param {number} [activeIndex]
+     * @returns {number}
      */
     findMatch(items, getText, activeIndex = -1) {
         if (this.isActive === false || items.length === 0) {
