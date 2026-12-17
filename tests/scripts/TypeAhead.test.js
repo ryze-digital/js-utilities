@@ -92,4 +92,89 @@ describe("TypeAhead", () => {
 
         expect(typeAhead.push("c").prefix).toBe("c");
     });
+
+    describe("findMatch", () => {
+        const cities = ["Berlin", "Bonn", "Bremen", "Köln", "New York", "Newcastle"];
+        const getText = (city) => {
+            return city;
+        };
+
+        it("returns -1 without a search in progress", () => {
+            expect(new TypeAhead().findMatch(cities, getText)).toBe(-1);
+        });
+
+        it("returns -1 if nothing matches", () => {
+            const typeAhead = new TypeAhead();
+
+            typeAhead.push("x");
+
+            expect(typeAhead.findMatch(cities, getText)).toBe(-1);
+            expect(typeAhead.findMatch([], getText)).toBe(-1);
+        });
+
+        it("starts after the active item for a single character", () => {
+            const typeAhead = new TypeAhead();
+
+            typeAhead.push("b");
+
+            expect(typeAhead.findMatch(cities, getText)).toBe(0);
+            expect(typeAhead.findMatch(cities, getText, 1)).toBe(2);
+        });
+
+        it("cycles through items with the same first character and wraps around", () => {
+            const typeAhead = new TypeAhead();
+            let index = -1;
+
+            ["b", "b", "b", "b"].forEach((character, step) => {
+                typeAhead.push(character);
+                index = typeAhead.findMatch(cities, getText, index);
+
+                expect(index).toBe([0, 1, 2, 0][step]);
+            });
+        });
+
+        it("keeps the active item while it still matches a longer prefix", () => {
+            const typeAhead = new TypeAhead();
+
+            typeAhead.push("b");
+            typeAhead.push("o");
+
+            expect(typeAhead.findMatch(cities, getText, 1)).toBe(1);
+            expect(typeAhead.findMatch(cities, getText, 2)).toBe(1);
+        });
+
+        it("matches prefixes containing spaces", () => {
+            const typeAhead = new TypeAhead();
+
+            [..."new y"].forEach((character) => {
+                typeAhead.push(character);
+            });
+
+            expect(typeAhead.findMatch(cities, getText)).toBe(4);
+        });
+
+        it("ignores case, accents and leading whitespace", () => {
+            const typeAhead = new TypeAhead({ locale: "de" });
+
+            typeAhead.push("K");
+            typeAhead.push("o");
+
+            expect(typeAhead.findMatch(cities, getText)).toBe(3);
+            expect(typeAhead.findMatch(["  Ébène"], getText)).toBe(-1);
+
+            typeAhead.reset();
+            typeAhead.push("e");
+            typeAhead.push("b");
+
+            expect(typeAhead.findMatch(["  Ébène"], getText)).toBe(0);
+        });
+
+        it("treats characters as distinct where the locale does", () => {
+            const typeAhead = new TypeAhead({ locale: "sv" });
+
+            typeAhead.push("a");
+
+            expect(typeAhead.findMatch(["Ärla", "Apa"], getText)).toBe(1);
+        });
+    });
 });
