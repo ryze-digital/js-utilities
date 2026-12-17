@@ -1,0 +1,11 @@
+name: Run tests
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  run-tests:
+    uses: ryze-digital/reusable-workflows/.github/workflows/run-tests.yml@main
