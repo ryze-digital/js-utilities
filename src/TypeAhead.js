@@ -27,9 +27,10 @@ export class TypeAhead {
     #timeout;
 
     /**
-     * @param {number} [timeout]
+     * @param {object} [options]
+     * @param {number} [options.timeout] - Millisekunden ohne Tastendruck, nach denen der Präfix verworfen wird.
      */
-    constructor(timeout = 500) {
+    constructor({ timeout = 1000 } = {}) {
         this.#timeout = timeout;
     }
 

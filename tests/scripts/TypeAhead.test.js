@@ -36,7 +36,7 @@ describe("TypeAhead", () => {
     });
 
     it("forgets the prefix after the timeout", () => {
-        const typeAhead = new TypeAhead(300);
+        const typeAhead = new TypeAhead({ timeout: 300 });
 
         typeAhead.push("b");
         jest.advanceTimersByTime(299);
@@ -46,8 +46,19 @@ describe("TypeAhead", () => {
         expect(typeAhead.push("c").prefix).toBe("c");
     });
 
+    it("forgets the prefix after one second by default", () => {
+        const typeAhead = new TypeAhead();
+
+        typeAhead.push("b");
+        jest.advanceTimersByTime(999);
+        expect(typeAhead.push("l").prefix).toBe("bl");
+
+        jest.advanceTimersByTime(1000);
+        expect(typeAhead.push("c").prefix).toBe("c");
+    });
+
     it("reports whether a search is in progress", () => {
-        const typeAhead = new TypeAhead(300);
+        const typeAhead = new TypeAhead({ timeout: 300 });
 
         expect(typeAhead.isActive).toBe(false);
 
