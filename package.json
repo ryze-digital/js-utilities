@@ -5,6 +5,10 @@
   "version": "1.3.0",
   "author": "RYZE Digital GmbH <kontakt@ryze-digital.de> (https://www.ryze-digital.de/)",
   "main": "index.js",
+  "files": [
+    "index.js",
+    "src"
+  ],
   "type": "module",
   "repository": "github:ryze-digital/js-utilities",
   "scripts": {
