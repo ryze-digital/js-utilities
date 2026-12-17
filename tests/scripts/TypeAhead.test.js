@@ -28,6 +28,13 @@ describe("TypeAhead", () => {
         expect(typeAhead.push("l")).toEqual({ prefix: "bbbl", isRepeatedCharacter: false });
     });
 
+    it("treats characters outside the basic multilingual plane as single characters", () => {
+        const typeAhead = new TypeAhead();
+
+        expect(typeAhead.push("😀")).toEqual({ prefix: "😀", isRepeatedCharacter: false });
+        expect(typeAhead.push("😀")).toEqual({ prefix: "😀", isRepeatedCharacter: true });
+    });
+
     it("forgets the prefix after the timeout", () => {
         const typeAhead = new TypeAhead(300);
 

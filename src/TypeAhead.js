@@ -45,14 +45,15 @@ export class TypeAhead {
             this.reset();
         }, this.#timeout);
 
+        const characters = [...this.#buffer];
         const isRepeatedCharacter =
-            this.#buffer.length > 1 &&
-            this.#buffer.split("").every((char) => {
-                return char === this.#buffer[0];
+            characters.length > 1 &&
+            characters.every((char) => {
+                return char === characters[0];
             });
 
         return {
-            prefix: isRepeatedCharacter ? this.#buffer[0] : this.#buffer,
+            prefix: isRepeatedCharacter ? characters[0] : this.#buffer,
             isRepeatedCharacter,
         };
     }
