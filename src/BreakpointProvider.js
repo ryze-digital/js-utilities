@@ -1,7 +1,7 @@
 /**
- * Stellt in adventure-scss definierte Breakpoints im JavaScript zur Verfügung
+ * Provides the breakpoints defined in @ryze-digital/scss-utilities to JavaScript
  * @example
- * const {breakpoints} = new adventure.BreakpointProvider();
+ * const {breakpoints} = new utils.BreakpointProvider();
  *
  * window.matchMedia(`(min-width: ${breakpoints.large})`).addListener(() => {...});
  */

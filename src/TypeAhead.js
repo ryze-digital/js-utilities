@@ -1,7 +1,7 @@
 /**
- * Sammelt schnell hintereinander getippte Zeichen, damit Listboxen, Menüs oder Trees zum Eintrag springen können,
- * der mit dem getippten Präfix beginnt. Wird dasselbe Zeichen wiederholt getippt, wird das separat gemeldet,
- * damit durch alle Einträge mit diesem Anfangsbuchstaben gewechselt werden kann.
+ * Collects characters typed in quick succession so listboxes, menus or trees can jump to the entry
+ * that starts with the typed prefix. Repeatedly typing the same character is reported separately,
+ * so all entries starting with that character can be cycled through.
  * @example
  * const typeAhead = new utils.TypeAhead();
  *

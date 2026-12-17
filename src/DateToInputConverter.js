@@ -1,7 +1,7 @@
 /**
- * Konvertiert ein Date-Objekt zur Verwendung mit input[type="date"] und input[type="time"]
+ * Converts a Date object for use with input[type="date"] and input[type="time"]
  * @example
- * const dateToInputConverter = new adventure.DateToInputConverter();
+ * const dateToInputConverter = new utils.DateToInputConverter();
  *
  * document.querySelector('input[type="date"]').value = dateToInputConverter.date;
  */

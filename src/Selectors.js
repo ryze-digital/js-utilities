@@ -1,8 +1,8 @@
 /**
- * DOM-Zugriffe, die nicht mit CSS möglich sind
+ * DOM queries that are not possible with CSS
  * @example
  * document.querySelector('button').addEventListener('click', (event) => {
- *     const siblings = adventure.Selectors.siblings(event.target);
+ *     const siblings = utils.Selectors.siblings(event.target);
  * });
  */
 export class Selectors {

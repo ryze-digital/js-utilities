@@ -1,10 +1,10 @@
 import { DeepMerge } from "./DeepMerge.js";
 
 /**
- * Basis-Klasse zur einheitlichen Verwendung von Events und Optionen.
- * Jede Adventure-Komponente leitet von dieser Basis-Klasse ab.
+ * Base class for consistent handling of events and options.
+ * Every RYZE component extends this base class.
  * @example
- * export class Example extends adventure.Base {
+ * export class Example extends utils.Base {
  *     constructor () {
  *          const element = document.querySelector('.example');
  *
@@ -66,7 +66,7 @@ export class Base {
      * @param {Node} element
      * @param {string} eventName
      * @param {Function} callback
-     * @param {number} eventIndex - Es können gleichzeitig mehrere Listener für den gleichen eventName registriert sein.
+     * @param {number} eventIndex
      */
     _detachEvent(element, eventName, callback, eventIndex) {
         element.removeEventListener(eventName, callback);
@@ -112,13 +112,12 @@ export class Base {
     }
 
     /**
-     * Fügt einem oder mehreren Elementen ein Event hinzu.
      * @param {Node|NodeList} selector
      * @param {string} eventName
      * @param {Function} callback
      */
     on(selector, eventName, callback) {
-        // Todo: ermögliche Übergabe von Options (wie passive: true) für addEventlistener
+        // Todo: allow passing options (like passive: true) to addEventListener
 
         if (this._isNodeList(selector)) {
             selector.forEach((element) => {
@@ -130,9 +129,8 @@ export class Base {
     }
 
     /**
-     * Entfernt einem Element oder mehreren Elementen das übergebene Event.
      * @param {Node|NodeList} selector
-     * @param {string} [eventName] - Kann ausgelassen werden, um alle Events zu entfernen.
+     * @param {string} [eventName]
      */
     off(selector, eventName = "") {
         if (this._isNodeList(selector)) {
@@ -144,9 +142,6 @@ export class Base {
         }
     }
 
-    /**
-     * Entfernt alle registrierten Events.
-     */
     offAll() {
         this._eventListeners.forEach((allListenersForElement, element) => {
             this._detachEvents(element, "");

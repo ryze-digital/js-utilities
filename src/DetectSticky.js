@@ -1,10 +1,10 @@
 /**
- * Setzt Klasse während ein Element "sticky" ist
+ * Sets a class while an element is "sticky"
  * @see https://davidwalsh.name/detect-sticky
  * @example
  * const element = document.getElementById('id');
  *
- * new adventure.DetectSticky(element);
+ * new utils.DetectSticky(element);
  */
 export class DetectSticky {
     /**

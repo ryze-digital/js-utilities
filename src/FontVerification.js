@@ -1,7 +1,7 @@
 /**
- * Verifiziert ein Fonts.net Projekt asynchron
+ * Verifies a Fonts.net project asynchronously
  * @example
- * new adventure.FontVerification('your fonts.net project ID');
+ * new utils.FontVerification('your fonts.net project ID');
  */
 export class FontVerification {
     /**

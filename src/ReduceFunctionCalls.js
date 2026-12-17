@@ -1,7 +1,7 @@
 /**
- * Reduziert Funktionsaufrufe
+ * Reduces function calls
  * @example
- * window.addEventListener('resize', adventure.ReduceFunctionCalls.throttle(() => {...}));
+ * window.addEventListener('resize', utils.ReduceFunctionCalls.throttle(() => {...}));
  */
 export class ReduceFunctionCalls {
     /**
