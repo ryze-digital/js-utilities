@@ -34,6 +34,15 @@ export class TypeAhead {
     }
 
     /**
+     * Gibt an, ob gerade gesucht wird. Solange das der Fall ist, sollte z. B. ein Leerzeichen als Teil des Präfix
+     * übergeben werden, statt eine Option auszuwählen.
+     * @returns {boolean}
+     */
+    get isActive() {
+        return this.#buffer !== "";
+    }
+
+    /**
      * @param {string} character
      * @returns {{prefix: string, isRepeatedCharacter: boolean}}
      */

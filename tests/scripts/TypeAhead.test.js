@@ -46,6 +46,33 @@ describe("TypeAhead", () => {
         expect(typeAhead.push("c").prefix).toBe("c");
     });
 
+    it("reports whether a search is in progress", () => {
+        const typeAhead = new TypeAhead(300);
+
+        expect(typeAhead.isActive).toBe(false);
+
+        typeAhead.push("n");
+        expect(typeAhead.isActive).toBe(true);
+
+        jest.advanceTimersByTime(300);
+        expect(typeAhead.isActive).toBe(false);
+
+        typeAhead.push("n");
+        typeAhead.reset();
+        expect(typeAhead.isActive).toBe(false);
+    });
+
+    it("keeps spaces pushed during a search as part of the prefix", () => {
+        const typeAhead = new TypeAhead();
+
+        typeAhead.push("n");
+        typeAhead.push("e");
+        typeAhead.push("w");
+
+        expect(typeAhead.push(" ").prefix).toBe("new ");
+        expect(typeAhead.push("Y").prefix).toBe("new y");
+    });
+
     it("can be reset manually", () => {
         const typeAhead = new TypeAhead();
 
